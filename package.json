@@ -1,0 +1,20 @@
+{
+  "name": "medalert",
+  "version": "1.0.0",
+  "description": "Medicine Reminder and Tracking Application",
+  "license": "ISC",
+  "author": "Karthibhan K",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "express-rate": "^0.0.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2"
+  }
+}
