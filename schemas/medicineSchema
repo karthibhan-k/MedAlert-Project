@@ -1,0 +1,36 @@
+const mongoose = require('mongoose')
+
+let medicineSchema = mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Users",
+        required: [true, "User ID is required"]
+    },
+    medicineName: {
+        type: String,
+        required: [true, "Medicine name is required"]
+    },
+    dosage: {
+        type: String,
+        required: [true, "Dosage is required"]
+    },
+    medicineType: {
+        type: String,
+        enum: ["Tablet", "Syrup", "Capsule", "Other"],
+        required: [true, "Medicine type is required"]
+    },
+    instructions: {
+        type: String
+    },
+    startDate: {
+        type: Date,
+        required: [true, "Start date is required"]
+    },
+    endDate: {
+        type: Date
+    }
+}, { timestamps: true });
+
+let medicineModel = mongoose.model("Medicines", medicineSchema);
+
+module.exports = medicineModel;

@@ -1,0 +1,31 @@
+const mongoose = require('mongoose')
+
+let userSchema = mongoose.Schema({
+    name: {
+        type: String,
+        required: [true, "Name is required"],
+        minlength: [3, "Atleast 3 characters needed"]
+    },
+    age: {
+        type: Number,
+        required: [true, "Age is required"]
+    },
+    email: {
+        type: String,
+        unique: true,
+        required: [true, "Email is required"]
+    },
+    password: {
+        type: String,
+        required: [true, "Password is required"]
+    },
+    role: {
+        type: String,
+        required: [true, "Role is required"],
+        enum: ["user"]
+    }
+},{timestamps: true});
+
+let userModel = mongoose.model("Users",userSchema);
+
+module.exports = userModel;

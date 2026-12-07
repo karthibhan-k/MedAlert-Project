@@ -1,0 +1,35 @@
+const mongoose = require('mongoose')
+
+let reminderSchema = mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Users",
+        required: [true, "User ID is required"]
+    },
+    medicineId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Medicines",
+        required: [true, "Medicine ID is required"]
+    },
+    timeSlot: {
+    type: String,
+    required: [true, "Time slot is required"],
+    enum: ["Morning", "Afternoon", "Evening", "Night"]
+    },
+    reminderTime: {
+        type: String,
+        required: [true, "Reminder time is required"]
+    },
+    repeatDays: {
+        type: [String],
+        enum: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    },
+    isActive: {
+        type: Boolean,
+        default: true
+    }
+}, { timestamps: true });
+
+let reminderModel = mongoose.model("Reminders", reminderSchema);
+
+module.exports = reminderModel;

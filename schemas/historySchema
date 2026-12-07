@@ -1,0 +1,30 @@
+const mongoose = require('mongoose')
+
+let historySchema = mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Users",
+        required: [true, "User ID is required"]
+    },
+    medicineId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Medicines",
+        required: [true, "Medicine ID is required"]
+    },
+    scheduledTime: {
+        type: String,
+        required: [true, "Scheduled time is required"]
+    },
+    takenAt: {
+        type: Date
+    },
+    status: {
+        type: String,
+        enum: ["Taken", "Skipped", "Missed"],
+        default: "Missed"
+    }
+}, { timestamps: true });
+
+let historyModel = mongoose.model("DoseHistory", historySchema);
+
+module.exports = historyModel;
